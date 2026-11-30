@@ -4,8 +4,13 @@ import { drizzle as drizzlePostgres } from "drizzle-orm/postgres-js";
 import postgres from "postgres";
 import * as schema from "./schema";
 
+export function resolveDatabaseUrl(): string | undefined {
+  const url = process.env.DATABASE_URL?.trim() || process.env.POSTGRES_URL?.trim();
+  return url || undefined;
+}
+
 function getDatabaseUrl(): string {
-  const url = process.env.DATABASE_URL;
+  const url = resolveDatabaseUrl();
   if (!url) {
     throw new Error("DATABASE_URL não está definida");
   }
@@ -21,6 +26,8 @@ function isLocalPostgres(url: string) {
   }
 }
 
+type AppDb = ReturnType<typeof createDb>;
+
 function createDb() {
   const url = getDatabaseUrl();
 
@@ -33,4 +40,22 @@ function createDb() {
   return drizzleNeon(sql, { schema });
 }
 
-export const db = createDb();
+let cachedDb: AppDb | null = null;
+
+function getDb(): AppDb {
+  if (!cachedDb) {
+    cachedDb = createDb();
+  }
+  return cachedDb;
+}
+
+export const db = new Proxy({} as AppDb, {
+  get(_target, prop, receiver) {
+    const instance = getDb();
+    const value = Reflect.get(instance, prop, receiver);
+    if (typeof value === "function") {
+      return value.bind(instance);
+    }
+    return value;
+  },
+});
