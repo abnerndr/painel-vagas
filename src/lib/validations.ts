@@ -1,5 +1,9 @@
 import { z } from "zod";
 import { JOB_STATUSES, REGIMES, SENIORIDADES } from "@/db/schema";
+import { isSafeHttpUrl } from "@/lib/safe-url";
+
+export const VAGAS_BATCH_MAX = 200;
+export const VAGAS_POST_MAX_BYTES = 2 * 1024 * 1024;
 
 export const searchConfigSchema = z.object({
   cargosPalavrasChave: z.array(z.string().min(1)),
@@ -25,7 +29,10 @@ export const searchConfigSchema = z.object({
 export const vagaApiSchema = z.object({
   empresa: z.string().min(1),
   cargo: z.string().min(1),
-  link: z.string().min(1),
+  link: z
+    .string()
+    .min(1)
+    .refine(isSafeHttpUrl, { message: "link deve ser http ou https" }),
   senioridade: z
     .enum([...SENIORIDADES, "não informado"])
     .optional()
@@ -52,7 +59,7 @@ export const vagaApiSchema = z.object({
 });
 
 export const vagasPostSchema = z.object({
-  vagas: z.array(vagaApiSchema).min(1),
+  vagas: z.array(vagaApiSchema).min(1).max(VAGAS_BATCH_MAX),
 });
 
 export const execucaoPostSchema = z.object({

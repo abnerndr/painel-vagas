@@ -99,6 +99,15 @@ export const vagas = pgTable(
   ],
 );
 
+export const loginAttempts = pgTable("login_attempts", {
+  ip: text("ip").primaryKey(),
+  failures: integer("failures").notNull().default(0),
+  lockedUntil: timestamp("locked_until", { withTimezone: true }),
+  updatedAt: timestamp("updated_at", { withTimezone: true })
+    .notNull()
+    .defaultNow(),
+});
+
 export const execucoes = pgTable("execucoes", {
   id: uuid("id").primaryKey().defaultRandom(),
   data: date("data").notNull(),

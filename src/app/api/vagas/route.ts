@@ -4,15 +4,31 @@ import { assertApiToken } from "@/lib/api-auth";
 import { db } from "@/db";
 import { vagas } from "@/db/schema";
 import { makeDedupeKey } from "@/lib/dedupe";
-import { vagasPostSchema } from "@/lib/validations";
+import { VAGAS_POST_MAX_BYTES, vagasPostSchema } from "@/lib/validations";
 
 export async function POST(request: NextRequest) {
   const denied = assertApiToken(request);
   if (denied) return denied;
 
+  const lengthHeader = request.headers.get("content-length");
+  if (lengthHeader) {
+    const length = Number(lengthHeader);
+    if (Number.isFinite(length) && length > VAGAS_POST_MAX_BYTES) {
+      return NextResponse.json(
+        { error: "Payload muito grande" },
+        { status: 413 },
+      );
+    }
+  }
+
+  const raw = await request.text();
+  if (raw.length > VAGAS_POST_MAX_BYTES) {
+    return NextResponse.json({ error: "Payload muito grande" }, { status: 413 });
+  }
+
   let payload: ReturnType<typeof vagasPostSchema.parse>;
   try {
-    const json = await request.json();
+    const json = JSON.parse(raw) as unknown;
     payload = vagasPostSchema.parse(json);
   } catch (err) {
     return NextResponse.json(

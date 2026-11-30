@@ -13,6 +13,7 @@ import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
+import { isSafeHttpUrl } from "@/lib/safe-url";
 
 export function VagaCard({
   vaga,
@@ -106,15 +107,21 @@ export function VagaCard({
           </p>
         ) : null}
 
-        <a
-          href={vaga.link}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={buttonVariants({ variant: "outline", size: "sm" })}
-        >
-          Abrir vaga
-          <ExternalLink className="ml-2 size-3.5" />
-        </a>
+        {isSafeHttpUrl(vaga.link) ? (
+          <a
+            href={vaga.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={buttonVariants({ variant: "outline", size: "sm" })}
+          >
+            Abrir vaga
+            <ExternalLink className="ml-2 size-3.5" />
+          </a>
+        ) : (
+          <p className="text-xs text-muted-foreground">
+            Link indisponível ou não seguro para abertura no navegador.
+          </p>
+        )}
 
         <div className="grid gap-3 border-t pt-4 sm:grid-cols-2">
           <div className="space-y-2">

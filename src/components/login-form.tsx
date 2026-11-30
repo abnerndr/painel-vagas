@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { safeRelativeRedirect } from "@/lib/safe-redirect";
 
 export function LoginForm() {
   const router = useRouter();
@@ -33,7 +34,7 @@ export function LoginForm() {
       return;
     }
 
-    const redirect = searchParams.get("redirect") || "/vagas";
+    const redirect = safeRelativeRedirect(searchParams.get("redirect"));
     router.push(redirect);
     router.refresh();
   }
