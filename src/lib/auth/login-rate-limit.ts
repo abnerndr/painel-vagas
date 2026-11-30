@@ -10,48 +10,89 @@ export type LoginRateLimitState = {
   retryAfterSeconds?: number;
 };
 
-export function getClientIp(headers: Headers): string {
+/** IP do cliente em Vercel/proxy (evita agrupar tudo em "unknown"). */
+export function getClientIp(headers: Headers): string | null {
+  const vercelForwarded = headers.get("x-vercel-forwarded-for");
+  if (vercelForwarded) {
+    const ip = vercelForwarded.split(",")[0]?.trim();
+    if (ip) return ip;
+  }
+
   const forwarded = headers.get("x-forwarded-for");
   if (forwarded) {
-    return forwarded.split(",")[0]?.trim() || "unknown";
+    const ip = forwarded.split(",")[0]?.trim();
+    if (ip) return ip;
   }
-  const realIp = headers.get("x-real-ip");
-  if (realIp) return realIp.trim();
-  return "unknown";
+
+  const realIp = headers.get("x-real-ip")?.trim();
+  if (realIp) return realIp;
+
+  const cfIp = headers.get("cf-connecting-ip")?.trim();
+  if (cfIp) return cfIp;
+
+  return null;
+}
+
+async function findAttemptRow(ip: string) {
+  const rows = await db
+    .select()
+    .from(loginAttempts)
+    .where(eq(loginAttempts.ip, ip))
+    .limit(1);
+  return rows[0] ?? null;
 }
 
 export async function checkLoginRateLimit(
-  ip: string,
+  ip: string | null,
 ): Promise<LoginRateLimitState> {
-  let row;
-  try {
-    row = await db.query.loginAttempts.findFirst({
-      where: eq(loginAttempts.ip, ip),
-    });
-  } catch {
-    return { allowed: false, retryAfterSeconds: 60 };
+  if (!ip) {
+    return { allowed: true };
   }
 
-  if (!row?.lockedUntil) {
+  let row;
+  try {
+    row = await findAttemptRow(ip);
+  } catch {
+    // Falha no Postgres não deve bloquear login com mensagem de rate limit.
+    return { allowed: true };
+  }
+
+  if (!row) {
     return { allowed: true };
   }
 
   const now = Date.now();
-  if (row.lockedUntil.getTime() > now) {
+  if (row.lockedUntil && row.lockedUntil.getTime() > now) {
     return {
       allowed: false,
       retryAfterSeconds: Math.ceil((row.lockedUntil.getTime() - now) / 1000),
     };
   }
 
+  if (row.lockedUntil && row.lockedUntil.getTime() <= now) {
+    try {
+      await db
+        .update(loginAttempts)
+        .set({ failures: 0, lockedUntil: null, updatedAt: new Date() })
+        .where(eq(loginAttempts.ip, ip));
+    } catch {
+      // lock expirou: permite login mesmo se a limpeza falhar
+    }
+  }
+
   return { allowed: true };
 }
 
-export async function recordLoginFailure(ip: string): Promise<void> {
+export async function recordLoginFailure(ip: string | null): Promise<void> {
+  if (!ip) return;
+
   const now = new Date();
-  const existing = await db.query.loginAttempts.findFirst({
-    where: eq(loginAttempts.ip, ip),
-  });
+  let existing;
+  try {
+    existing = await findAttemptRow(ip);
+  } catch {
+    return;
+  }
 
   const failures = (existing?.failures ?? 0) + 1;
   const lockedUntil =
@@ -59,26 +100,35 @@ export async function recordLoginFailure(ip: string): Promise<void> {
       ? new Date(now.getTime() + LOCKOUT_MS)
       : null;
 
-  if (existing) {
-    await db
-      .update(loginAttempts)
-      .set({
-        failures,
-        lockedUntil,
-        updatedAt: now,
-      })
-      .where(eq(loginAttempts.ip, ip));
-    return;
-  }
+  try {
+    if (existing) {
+      await db
+        .update(loginAttempts)
+        .set({
+          failures,
+          lockedUntil,
+          updatedAt: now,
+        })
+        .where(eq(loginAttempts.ip, ip));
+      return;
+    }
 
-  await db.insert(loginAttempts).values({
-    ip,
-    failures,
-    lockedUntil,
-    updatedAt: now,
-  });
+    await db.insert(loginAttempts).values({
+      ip,
+      failures,
+      lockedUntil,
+      updatedAt: now,
+    });
+  } catch {
+    // ignora: rate limit é best-effort
+  }
 }
 
-export async function clearLoginAttempts(ip: string): Promise<void> {
-  await db.delete(loginAttempts).where(eq(loginAttempts.ip, ip));
+export async function clearLoginAttempts(ip: string | null): Promise<void> {
+  if (!ip) return;
+  try {
+    await db.delete(loginAttempts).where(eq(loginAttempts.ip, ip));
+  } catch {
+    // ignora
+  }
 }
