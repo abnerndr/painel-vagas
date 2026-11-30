@@ -1,4 +1,4 @@
-import { and, desc, gte, ilike, lte, or, sql, type SQL } from "drizzle-orm";
+import { and, desc, gte, ilike, lte, not, or, sql, type SQL } from "drizzle-orm";
 import { db } from "@/db";
 import { vagas, type JobStatus } from "@/db/schema";
 
@@ -26,7 +26,9 @@ export function parseVagasFilters(params: VagasSearchParams) {
 
 export async function listVagas(params: VagasSearchParams) {
   const filters = parseVagasFilters(params);
-  const conditions: SQL[] = [];
+  const conditions: SQL[] = [
+    not(ilike(vagas.link, "seed://descartada%")),
+  ];
 
   if (filters.q) {
     const pattern = `%${filters.q}%`;
