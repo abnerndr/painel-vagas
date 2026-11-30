@@ -20,6 +20,8 @@ npm run dev -- --port 43123
 
 **GitHub:** https://github.com/abnerndr/painel-vagas
 
+**Produção (Vercel):** https://painel-vagas-abner.vercel.app
+
 ## Deploy na Vercel (com Neon)
 
 1. Importe o repositório na Vercel ([importar `abnerndr/painel-vagas`](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fabnerndr%2Fpainel-vagas) — faça login na Vercel antes).
