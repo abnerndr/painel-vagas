@@ -1,5 +1,5 @@
 import type { Regime, Senioridade } from "@/db/schema";
-import { makeDedupeKey } from "@/lib/dedupe";
+import { normalizePart, makeDedupeKey } from "@/lib/dedupe";
 
 export type RawJob = Record<string, unknown>;
 
@@ -54,19 +54,23 @@ function normalizeDate(value: string): string | null {
   return null;
 }
 
-const SENIORIDADES = new Set(["Júnior", "Pleno", "Sênior", "Junior", "Senior"]);
-const REGIMES = new Set(["PJ", "CLT", "não informado", "Não informado"]);
-
 function normalizeSenioridade(raw: string): Senioridade | "não informado" {
-  if (raw === "Junior") return "Júnior";
-  if (raw === "Senior") return "Sênior";
-  if (SENIORIDADES.has(raw)) return raw as Senioridade;
+  const s = raw.trim();
+  if (!s) return "não informado";
+  const lower = s.toLowerCase();
+  if (lower.includes("júnior") || lower.includes("junior")) return "Júnior";
+  if (lower.includes("sênior") || lower.includes("senior")) return "Sênior";
+  if (lower.includes("pleno")) return "Pleno";
+  if (lower.includes("tech lead") || lower.includes("lead")) return "não informado";
   return "não informado";
 }
 
 function normalizeRegime(raw: string): Regime {
-  if (raw === "Não informado") return "não informado";
-  if (REGIMES.has(raw)) return raw as Regime;
+  const s = raw.trim();
+  if (!s || s.toLowerCase().includes("nao informado")) return "não informado";
+  const upper = s.toUpperCase();
+  if (upper.includes("PJ")) return "PJ";
+  if (upper.includes("CLT")) return "CLT";
   return "não informado";
 }
 
@@ -89,14 +93,59 @@ export type MappedJob = {
   loteData: string | null;
 };
 
+function mapDiscardedSummary(
+  raw: RawJob,
+  loteData?: string | null,
+): MappedJob | null {
+  const vaga = pickString(raw, ["vaga"]);
+  const motivo = pickString(raw, ["motivo"]);
+  if (!vaga) return null;
+
+  const link = `seed://descartada/${encodeURIComponent(normalizePart(vaga))}`;
+  const dedupeKey = normalizePart(vaga);
+  const dash = vaga.indexOf(" - ");
+  const empresa = dash > 0 ? vaga.slice(0, dash).trim() : "Descarte";
+  const cargo = dash > 0 ? vaga.slice(dash + 3).trim() : vaga;
+
+  return {
+    dedupeKey,
+    empresa,
+    cargo,
+    link,
+    senioridade: "não informado",
+    regime: "não informado",
+    salario: "",
+    tecnologias: [],
+    score: 0,
+    dataPublicacao: null,
+    fonte: "descartadas",
+    observacoes: "",
+    remotoSoEtiqueta: false,
+    descartadaPeloAssistente: true,
+    motivoDescarte: motivo || null,
+    loteData: loteData ?? null,
+  };
+}
+
 export function mapRawJob(raw: RawJob, loteData?: string | null): MappedJob | null {
-  const empresa = pickString(raw, ["empresa", "company", "nome_empresa"]);
-  const cargo = pickString(raw, ["cargo", "title", "titulo", "vaga"]);
   const link = pickString(raw, ["link", "url", "vaga_url"]);
+  const vagaOnly = pickString(raw, ["vaga"]);
+
+  if (!link && vagaOnly && pickString(raw, ["motivo"])) {
+    return mapDiscardedSummary(raw, loteData);
+  }
+
+  const empresa = pickString(raw, ["empresa", "company", "nome_empresa"]);
+  const cargo = pickString(raw, ["cargo", "title", "titulo"]) || vagaOnly;
 
   if (!empresa || !cargo || !link) {
     return null;
   }
+
+  const chave = pickString(raw, ["chave"]);
+  const dedupeKey = chave
+    ? chave.trim().toLowerCase().replace(/\s+/g, " ")
+    : makeDedupeKey(empresa, cargo, link);
 
   const senioridadeRaw = pickString(raw, ["senioridade", "level", "nivel"]);
   const regimeRaw = pickString(raw, ["regime", "tipo_contrato", "contrato"]);
@@ -110,18 +159,37 @@ export function mapRawJob(raw: RawJob, loteData?: string | null): MappedJob | nu
     ]),
   );
 
+  const lote =
+    loteData ??
+    normalizeDate(pickString(raw, ["entregue_em", "loteData", "lote_data"]));
+
   const descartada =
     pickBool(raw, ["descartada", "descartada_pelo_assistente"]) ||
     pickBool(raw, ["descartadaPeloAssistente"]);
 
+  const motivoDescarte =
+    pickString(raw, ["motivo_descarte", "motivoDescarte"]) || null;
+
+  const observacoes = pickString(raw, [
+    "observacoes",
+    "notes",
+    "comentario",
+    "motivo",
+  ]);
+
   return {
-    dedupeKey: makeDedupeKey(empresa, cargo, link),
+    dedupeKey,
     empresa,
     cargo,
     link,
     senioridade: normalizeSenioridade(senioridadeRaw),
     regime: normalizeRegime(regimeRaw),
-    salario: pickString(raw, ["salario", "salary", "faixa_salarial"]),
+    salario: pickString(raw, [
+      "salario",
+      "salary",
+      "faixa_salarial",
+      "remuneracao",
+    ]),
     tecnologias: pickStringArray(raw, [
       "tecnologias",
       "stack",
@@ -131,16 +199,15 @@ export function mapRawJob(raw: RawJob, loteData?: string | null): MappedJob | nu
     score: pickNumber(raw, ["score", "compatibilidade", "match_score"], 0),
     dataPublicacao,
     fonte: pickString(raw, ["fonte", "source", "origem"]),
-    observacoes: pickString(raw, ["observacoes", "notes", "comentario"]),
+    observacoes,
     remotoSoEtiqueta: pickBool(raw, [
       "remoto_so_etiqueta",
       "remotoSoEtiqueta",
       "remoto_so_etiqueta_linkedin",
     ]),
     descartadaPeloAssistente: descartada,
-    motivoDescarte:
-      pickString(raw, ["motivo_descarte", "motivoDescarte", "motivo"]) || null,
-    loteData: loteData ?? null,
+    motivoDescarte,
+    loteData: lote,
   };
 }
 

@@ -1,0 +1,50 @@
+[
+  {
+    "empresa": "CONEXA Saúde",
+    "cargo": "Software Engineer Fullstack SR (NestJs/React/Angular)",
+    "senioridade": "Sênior",
+    "regime": "PJ",
+    "remuneracao": "nao informado",
+    "tecnologias": "JavaScript, Node.js (foco), React, microsserviços, APIs RESTful/GraphQL, bancos relacionais e não relacionais (PostgreSQL, MySQL, MongoDB, Redis etc.), CI/CD, testes automatizados, Git, práticas DevOps, ferramentas de IA no desenvolvimento (Claude Code/Copilot/Cursor); diferenciais: AWS/GCP/Azure, Docker/Kubernetes, Kafka/RabbitMQ/SQS, observabilidade",
+    "score": 85,
+    "motivo": "Full stack Sênior com foco em Node.js e React, bancos relacionais e não relacionais (PostgreSQL e MongoDB citados), CI/CD, testes e uso de IA no desenvolvimento: bate muito bem com o seu currículo. PJ e 100% remoto (Gupy: remote, status publicada em 30/11). Pontos de atenção: o título cita Angular, mas os requisitos pedem React; GraphQL aparece como 'RESTful/GraphQL' (REST atende); NestJS no título casa com sua stack. Salário não divulgado. Publicada em 16/11.",
+    "link": "https://conexasaude.gupy.io/jobs/12848267",
+    "data_publicacao": "2026-11-16",
+    "fonte": "Gupy",
+    "top5": true,
+    "remoto": "100% remoto (Gupy: remote)",
+    "chave": "conexa-saude|software-engineer-fullstack-sr-nestjs-react-angular|https://conexasaude.gupy.io/jobs/12848267"
+  },
+  {
+    "empresa": "Econodata",
+    "cargo": "AI Fullstack Engineer - Pleno/Sênior",
+    "senioridade": "Pleno/Sênior",
+    "regime": "CLT",
+    "remuneracao": "nao informado",
+    "tecnologias": "Python, LLMs (Claude/ChatGPT via API), agentes de IA, ferramentas de código com IA ('Cloud Code, Codex ou similar'), Google Cloud ou AWS, desenvolvimento full stack",
+    "score": 70,
+    "motivo": "Vaga de IA aplicada a produto com Python, LLMs via API e agentes, aceitando AWS como cloud ('Google Cloud ou AWS'): combina com seu lado de IA (LangChain/RAG/LLMs) e com o full stack. 100% remoto (Inhire: Remote, status publicada em 30/11). Pontos de atenção: CLT (sua última opção); pede 'experiência sólida como Data/IA Engineer', o que puxa para dados; anúncio criado em 26/05/2026 e republicado, mas segue aberto. Salário não divulgado.",
+    "link": "https://econodata.inhire.app/vagas/7dcc8157-e304-4798-a926-5b5961086ff8",
+    "data_publicacao": "2026-05-26",
+    "fonte": "Inhire",
+    "top5": true,
+    "remoto": "100% remoto (Inhire: Remote)",
+    "chave": "econodata|ai-fullstack-engineer-pleno-senior|https://econodata.inhire.app/vagas/7dcc8157-e304-4798-a926-5b5961086ff8"
+  },
+  {
+    "empresa": "Tiviati (anúncio via Jobbol)",
+    "cargo": "Desenvolvedor Python Sênior Ia Generativa",
+    "senioridade": "Sênior",
+    "regime": "nao informado",
+    "remuneracao": "nao informado",
+    "tecnologias": "Python, soluções de IA generativa, testes, documentação (anúncio não detalha a stack)",
+    "score": 50,
+    "motivo": "Python com IA generativa, dentro do seu currículo, e o texto diz 'Contrato: Home Office. Modalidade 100% remota'. Pontos de atenção: anúncio muito vago (sem stack detalhada, regime não informado, salário 'enviar pretensão'), da Tiviati (Salvador/BA) publicado pela Jobbol e repetido em 9 cidades. Em 26/11 uma versão anterior com o mesmo título foi descartada por citar presencial; esta versão só fala em 100% remoto. Vale confirmar o modelo e o regime antes de investir tempo. Publicada em 26/11.",
+    "link": "https://www.linkedin.com/jobs/view/4494669030/",
+    "data_publicacao": "2026-11-26",
+    "fonte": "LinkedIn",
+    "top5": true,
+    "remoto": "100% remoto (texto do anúncio: 'Modalidade 100% remota')",
+    "chave": "tiviati|desenvolvedor-python-senior-ia-generativa|https://www.linkedin.com/jobs/view/4494669030/"
+  }
+]

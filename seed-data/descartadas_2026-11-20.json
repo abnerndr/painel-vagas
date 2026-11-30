@@ -1,0 +1,618 @@
+[
+  {
+    "motivo": "Tech Lead / liderança técnica",
+    "vaga": "Rotha - IA Full Stack Pleno (evolui para coordenar o time; PJ R$ 5.000, abaixo do piso)"
+  },
+  {
+    "motivo": "Tech Lead / liderança técnica",
+    "vaga": "Deal - Software Engineer Sênior (liderar iniciativas técnicas; GraphQL)"
+  },
+  {
+    "motivo": "Tech Lead / liderança técnica",
+    "vaga": "Framework - Engenheiro de IA Sr (liderança técnica obrigatória)"
+  },
+  {
+    "motivo": "Tech Lead / liderança técnica",
+    "vaga": "Bemobi - Staff Engineer"
+  },
+  {
+    "motivo": "Tech Lead / liderança técnica",
+    "vaga": "Grupo Boticário - Node Especialista I (liderança técnica; Kotlin, Kafka)"
+  },
+  {
+    "motivo": "Tech Lead / liderança técnica",
+    "vaga": "Contabilizei - Especialista Sênior Full Stack React Native (direcionar decisões técnicas e liderar riscos)"
+  },
+  {
+    "motivo": "Tech Lead / liderança técnica",
+    "vaga": "Hand Talk - Tech Lead Engineering"
+  },
+  {
+    "motivo": "Tech Lead / liderança técnica",
+    "vaga": "Aero Engenharia - Desenvolvedor Sênior (liderar equipes)"
+  },
+  {
+    "motivo": "Tech Lead / liderança técnica",
+    "vaga": "Sólides - AI Engineering Lead"
+  },
+  {
+    "motivo": "Exige inglês ou é internacional/USD",
+    "vaga": "Dentsu - Senior Back end Integrations (inglês avançado)"
+  },
+  {
+    "motivo": "Exige inglês ou é internacional/USD",
+    "vaga": "NTConsult - Senior Full-stack (2 vagas; inglês fluente, cliente EUA)"
+  },
+  {
+    "motivo": "Exige inglês ou é internacional/USD",
+    "vaga": "JotPsych (USD)"
+  },
+  {
+    "motivo": "Exige inglês ou é internacional/USD",
+    "vaga": "CPP Digital - Senior Fullstack (inglês, Reino Unido)"
+  },
+  {
+    "motivo": "Exige inglês ou é internacional/USD",
+    "vaga": "FCamara - Mid Backend Engineer (inglês fluente)"
+  },
+  {
+    "motivo": "Exige inglês ou é internacional/USD",
+    "vaga": "Verity - AI Developer Sênior (Java + inglês)"
+  },
+  {
+    "motivo": "Exige inglês ou é internacional/USD",
+    "vaga": "Radix - vagas fullstack (inglês avançado/intermediário)"
+  },
+  {
+    "motivo": "Exige inglês ou é internacional/USD",
+    "vaga": "Framework - Fullstack React/Python/Node (inglês básico)"
+  },
+  {
+    "motivo": "Exige inglês ou é internacional/USD",
+    "vaga": "NTConsult - Python IA (inglês intermediário)"
+  },
+  {
+    "motivo": "Exige inglês ou é internacional/USD",
+    "vaga": "Cedro - Frontend React (inglês intermediário)"
+  },
+  {
+    "motivo": "Exige inglês ou é internacional/USD",
+    "vaga": "BotCity - Python Developer (anúncio em inglês)"
+  },
+  {
+    "motivo": "Exige inglês ou é internacional/USD",
+    "vaga": "Tech6 - Dev Full Stack (cerimônias em inglês; Angular)"
+  },
+  {
+    "motivo": "Exige inglês ou é internacional/USD",
+    "vaga": "Coderio (LATAM/espanhol)"
+  },
+  {
+    "motivo": "Exige inglês ou é internacional/USD",
+    "vaga": "Invenzi - Full Stack Developer (inglês intermediário)"
+  },
+  {
+    "motivo": "Exige inglês ou é internacional/USD",
+    "vaga": "Grupo BGB - Engenheiro Fullstack Sênior (2 vagas; inglês B2/C1, GraphQL, Kafka)"
+  },
+  {
+    "motivo": "Exige inglês ou é internacional/USD",
+    "vaga": "Zallpy - Senior AI/ML Platform Engineer (inglês avançado; Databricks)"
+  },
+  {
+    "motivo": "Exige inglês ou é internacional/USD",
+    "vaga": "PagBank - Engenheiro de Software Pl. Prompts NLP (inglês; ML)"
+  },
+  {
+    "motivo": "Exige inglês ou é internacional/USD",
+    "vaga": "Winnin - Sênior Front-End Developer (inglês; GraphQL)"
+  },
+  {
+    "motivo": "Exige inglês ou é internacional/USD",
+    "vaga": "Programmers - Engenheiro de AI Sênior (inglês; FastAPI, Databricks)"
+  },
+  {
+    "motivo": "Exige inglês ou é internacional/USD",
+    "vaga": "Sharepeople - Engenheira de Backend Sênior (inglês; Rust)"
+  },
+  {
+    "motivo": "Exige inglês ou é internacional/USD",
+    "vaga": "Indicium - Senior AI Platform Engineer (inglês; Databricks, Kubernetes)"
+  },
+  {
+    "motivo": "Exige inglês ou é internacional/USD",
+    "vaga": "Grupo H&W - Backend Sênior Golang (inglês)"
+  },
+  {
+    "motivo": "Híbrida, 'remoto ou híbrido' ou remoto não garantido",
+    "vaga": "Mblabs - Banco de Talentos Backend Node Pleno (remoto e/ou híbrido em Campinas)"
+  },
+  {
+    "motivo": "Híbrida, 'remoto ou híbrido' ou remoto não garantido",
+    "vaga": "Dataside - FDE SR/PL (presencial ou remoto)"
+  },
+  {
+    "motivo": "Híbrida, 'remoto ou híbrido' ou remoto não garantido",
+    "vaga": "Semantix - FDE (presencial)"
+  },
+  {
+    "motivo": "Híbrida, 'remoto ou híbrido' ou remoto não garantido",
+    "vaga": "Frete.com - Software Engineer III Frontend/Backend/Mobile (3 dias no escritório)"
+  },
+  {
+    "motivo": "Híbrida, 'remoto ou híbrido' ou remoto não garantido",
+    "vaga": "YDUQS - Especialista Fullstack (híbrida; Kafka/Oracle)"
+  },
+  {
+    "motivo": "Híbrida, 'remoto ou híbrido' ou remoto não garantido",
+    "vaga": "Stefanini - Analista Desenvolvedor Pleno Cibersegurança (híbrida; Neo4j)"
+  },
+  {
+    "motivo": "Híbrida, 'remoto ou híbrido' ou remoto não garantido",
+    "vaga": "Inventa - AI Builder (híbrida)"
+  },
+  {
+    "motivo": "Híbrida, 'remoto ou híbrido' ou remoto não garantido",
+    "vaga": "beemon - Engenheiro de Software Pleno (híbrida ou remota; Django)"
+  },
+  {
+    "motivo": "Híbrida, 'remoto ou híbrido' ou remoto não garantido",
+    "vaga": "Venturus - Especialista em IA Generativa (híbrido SP)"
+  },
+  {
+    "motivo": "Tecnologia obrigatória fora do seu currículo",
+    "vaga": "Semantix - GenAI Engineer (Databricks)"
+  },
+  {
+    "motivo": "Tecnologia obrigatória fora do seu currículo",
+    "vaga": "Compass - AI/ML SR (redes neurais, ML Studio)"
+  },
+  {
+    "motivo": "Tecnologia obrigatória fora do seu currículo",
+    "vaga": "Extractta - Python Sr IA (FastAPI ou equivalente)"
+  },
+  {
+    "motivo": "Tecnologia obrigatória fora do seu currículo",
+    "vaga": "Jump - Full Stack Pleno (Apigee)"
+  },
+  {
+    "motivo": "Tecnologia obrigatória fora do seu currículo",
+    "vaga": "Insi - Node e React Sr (Backstage.IO, IaC)"
+  },
+  {
+    "motivo": "Tecnologia obrigatória fora do seu currículo",
+    "vaga": "VOLL - Software Engineer PL/SR (scikit-learn/TensorFlow)"
+  },
+  {
+    "motivo": "Tecnologia obrigatória fora do seu currículo",
+    "vaga": "Vetta - Engenheiro de IA Especialista (ML/Deep Learning)"
+  },
+  {
+    "motivo": "Tecnologia obrigatória fora do seu currículo",
+    "vaga": "Globalweb - Engenharia de IA PL (TensorFlow/PyTorch)"
+  },
+  {
+    "motivo": "Tecnologia obrigatória fora do seu currículo",
+    "vaga": "Jota - Back-end IA (Elasticsearch, ML/NLP)"
+  },
+  {
+    "motivo": "Tecnologia obrigatória fora do seu currículo",
+    "vaga": "Sicredi - Engenharia de Software PL/SR (Camunda)"
+  },
+  {
+    "motivo": "Tecnologia obrigatória fora do seu currículo",
+    "vaga": "Vivo - Analista Desenvolvimento Sistemas Sr (Elastic Stack)"
+  },
+  {
+    "motivo": "Tecnologia obrigatória fora do seu currículo",
+    "vaga": "Verity - AI Engineer Sênior (Vertex/Gemini/ADK)"
+  },
+  {
+    "motivo": "Tecnologia obrigatória fora do seu currículo",
+    "vaga": "BIP - Engenheira de IA Sr (GCP)"
+  },
+  {
+    "motivo": "Tecnologia obrigatória fora do seu currículo",
+    "vaga": "BIP - Desenvolvedor Full Stack Pleno (GCP obrigatório)"
+  },
+  {
+    "motivo": "Tecnologia obrigatória fora do seu currículo",
+    "vaga": "BIP - Desenvolvedora de IA/RPA Pleno (UiPath/Power Automate)"
+  },
+  {
+    "motivo": "Tecnologia obrigatória fora do seu currículo",
+    "vaga": "FCamara - Desenvolvedor Python Sênior IA (Gemini/ADK, RabbitMQ/Kafka)"
+  },
+  {
+    "motivo": "Tecnologia obrigatória fora do seu currículo",
+    "vaga": "cVortex - Frontend Sênior (GraphQL)"
+  },
+  {
+    "motivo": "Tecnologia obrigatória fora do seu currículo",
+    "vaga": "cVortex - Full Stack Sênior (Java/Spring Boot)"
+  },
+  {
+    "motivo": "Tecnologia obrigatória fora do seu currículo",
+    "vaga": "Lighthouse - React PL/SR (GraphQL)"
+  },
+  {
+    "motivo": "Tecnologia obrigatória fora do seu currículo",
+    "vaga": "Sevenred - Fullstack React/Node (Kafka)"
+  },
+  {
+    "motivo": "Tecnologia obrigatória fora do seu currículo",
+    "vaga": "domo - Backend Sênior (Kubernetes)"
+  },
+  {
+    "motivo": "Tecnologia obrigatória fora do seu currículo",
+    "vaga": "Agriness - Backend Sr (Kafka)"
+  },
+  {
+    "motivo": "Tecnologia obrigatória fora do seu currículo",
+    "vaga": "Magalu Cloud - Full Stack Sr (Go)"
+  },
+  {
+    "motivo": "Tecnologia obrigatória fora do seu currículo",
+    "vaga": "Mooven Fornax - Full Stack Pleno (Java/Angular)"
+  },
+  {
+    "motivo": "Tecnologia obrigatória fora do seu currículo",
+    "vaga": "Pantheon - Full-Stack / Back End (.NET)"
+  },
+  {
+    "motivo": "Tecnologia obrigatória fora do seu currículo",
+    "vaga": "Igma - Full-Stack Sênior (.NET)"
+  },
+  {
+    "motivo": "Tecnologia obrigatória fora do seu currículo",
+    "vaga": "HMZ - Analista de Sustentação (.NET)"
+  },
+  {
+    "motivo": "Tecnologia obrigatória fora do seu currículo",
+    "vaga": "Aevium - Backend Sênior (.NET)"
+  },
+  {
+    "motivo": "Tecnologia obrigatória fora do seu currículo",
+    "vaga": "BHS - Backend Sênior (.NET, espanhol)"
+  },
+  {
+    "motivo": "Tecnologia obrigatória fora do seu currículo",
+    "vaga": "Bridge - Desenvolvedor Copilot Pleno (Copilot Studio/Power Platform)"
+  },
+  {
+    "motivo": "Tecnologia obrigatória fora do seu currículo",
+    "vaga": "ICON - Python/Azure/GenAI (Flask, Azure Redis)"
+  },
+  {
+    "motivo": "Tecnologia obrigatória fora do seu currículo",
+    "vaga": "K2 - Engenheiro de IA Pleno (ML/scikit; cooperativa)"
+  },
+  {
+    "motivo": "Tecnologia obrigatória fora do seu currículo",
+    "vaga": "Compass - JS Front-End Mid (AngularJS, Oracle)"
+  },
+  {
+    "motivo": "Tecnologia obrigatória fora do seu currículo",
+    "vaga": "Petlove - Dev Backend Sr (PHP/Laravel/Vue)"
+  },
+  {
+    "motivo": "Tecnologia obrigatória fora do seu currículo",
+    "vaga": "Petlove - IA Sr (GCP/BigQuery/Airflow)"
+  },
+  {
+    "motivo": "Tecnologia obrigatória fora do seu currículo",
+    "vaga": "Datum - Fullstack Sr/Especialista (Java 17)"
+  },
+  {
+    "motivo": "Tecnologia obrigatória fora do seu currículo",
+    "vaga": "Konsi (.NET/GCP/Kubernetes)"
+  },
+  {
+    "motivo": "Tecnologia obrigatória fora do seu currículo",
+    "vaga": "Tour House - Desenvolvedor de Software (Python/Django, Kubernetes)"
+  },
+  {
+    "motivo": "Tecnologia obrigatória fora do seu currículo",
+    "vaga": "mazzatech - 3746 Analista/Desenvolvedor SR (C#/Angular)"
+  },
+  {
+    "motivo": "Tecnologia obrigatória fora do seu currículo",
+    "vaga": "Grupo SysMap - Eng. Software Sr (Java)"
+  },
+  {
+    "motivo": "Tecnologia obrigatória fora do seu currículo",
+    "vaga": "Raro Labs - Fullstack React/Node Sênior (requisitos pedem .NET/Entity Framework e Kubernetes)"
+  },
+  {
+    "motivo": "Tecnologia obrigatória fora do seu currículo",
+    "vaga": "Raro Labs - AI Software Engineer (FastAPI/Flask)"
+  },
+  {
+    "motivo": "Tecnologia obrigatória fora do seu currículo",
+    "vaga": "Brasil Card - Back-end Pleno e Sênior (RabbitMQ obrigatório)"
+  },
+  {
+    "motivo": "Tecnologia obrigatória fora do seu currículo",
+    "vaga": "Popcode - Especialista Mobile com IA (Firebase)"
+  },
+  {
+    "motivo": "Tecnologia obrigatória fora do seu currículo",
+    "vaga": "1ncrível/NoPing - Full-Stack IA (Kubernetes, Redis)"
+  },
+  {
+    "motivo": "Tecnologia obrigatória fora do seu currículo",
+    "vaga": "Azos - Backend Sênior (Flask/FastAPI, Google Cloud)"
+  },
+  {
+    "motivo": "Tecnologia obrigatória fora do seu currículo",
+    "vaga": "Contabilizei - Backend Pleno/Sênior IA e Especialista IA (Java/Kotlin, GCP)"
+  },
+  {
+    "motivo": "Tecnologia obrigatória fora do seu currículo",
+    "vaga": "Sympla - Front-end Sênior React (GraphQL obrigatório)"
+  },
+  {
+    "motivo": "Tecnologia obrigatória fora do seu currículo",
+    "vaga": "Extreme Group - Desenvolvedor III (Oracle Forms/APEX)"
+  },
+  {
+    "motivo": "Tecnologia obrigatória fora do seu currículo",
+    "vaga": "Cobli - Software Engineer Pleno (Kotlin/Spring, Kafka)"
+  },
+  {
+    "motivo": "Tecnologia obrigatória fora do seu currículo",
+    "vaga": "Olist - Full Stack Pleno e Backend Sênior (PHP/Go/Ruby)"
+  },
+  {
+    "motivo": "Tecnologia obrigatória fora do seu currículo",
+    "vaga": "iHunters - Backend Node.js (GCP, Kubernetes, Redis)"
+  },
+  {
+    "motivo": "Tecnologia obrigatória fora do seu currículo",
+    "vaga": "Insider Store - Fullstack Payments (GCP, Kubernetes, Terraform)"
+  },
+  {
+    "motivo": "Tecnologia obrigatória fora do seu currículo",
+    "vaga": "Zallpy - Back End SR e Fullstack PL (Java, Kubernetes)"
+  },
+  {
+    "motivo": "Tecnologia obrigatória fora do seu currículo",
+    "vaga": "ThundersTecnologia - Product Engineer Backend & IA (.NET core)"
+  },
+  {
+    "motivo": "Tecnologia obrigatória fora do seu currículo",
+    "vaga": "Effecti - Full Stack Sênior (PHP/Java, Kafka)"
+  },
+  {
+    "motivo": "Tecnologia obrigatória fora do seu currículo",
+    "vaga": "Localiza - Software Developer Specialist (.NET, Kafka)"
+  },
+  {
+    "motivo": "Tecnologia obrigatória fora do seu currículo",
+    "vaga": "Valid - FullStack Sr (Java/.NET/Kotlin/Flutter)"
+  },
+  {
+    "motivo": "Tecnologia obrigatória fora do seu currículo",
+    "vaga": "Asaas - Full Stack Pleno/Sênior (Java)"
+  },
+  {
+    "motivo": "Tecnologia obrigatória fora do seu currículo",
+    "vaga": "Stefanini - Back End PL/SR (Java, GCP) e Full Stack SR (.NET/Angular)"
+  },
+  {
+    "motivo": "Tecnologia obrigatória fora do seu currículo",
+    "vaga": "Track&Field - Mobile Pleno (Flutter)"
+  },
+  {
+    "motivo": "Tecnologia obrigatória fora do seu currículo",
+    "vaga": "Clicksign - Fullstack Pleno/Sênior (Ruby/Go/Vue)"
+  },
+  {
+    "motivo": "Tecnologia obrigatória fora do seu currículo",
+    "vaga": "Conta Simples - Engenheira de Software Senior (Kotlin/Go)"
+  },
+  {
+    "motivo": "Tecnologia obrigatória fora do seu currículo",
+    "vaga": "Grupo Minas Verde - Backend Sênior (Golang)"
+  },
+  {
+    "motivo": "Tecnologia obrigatória fora do seu currículo",
+    "vaga": "V.tal - Full Stack Pleno (2 vagas; Java, Kafka, Oracle)"
+  },
+  {
+    "motivo": "Tecnologia obrigatória fora do seu currículo",
+    "vaga": "Brisanet - Fullstack (Java/C#/Go, GCP)"
+  },
+  {
+    "motivo": "Tecnologia obrigatória fora do seu currículo",
+    "vaga": "Ituran - Analista de Desenvolvimento Sr (.NET)"
+  },
+  {
+    "motivo": "Tecnologia obrigatória fora do seu currículo",
+    "vaga": "Gera - Analista de Desenvolvimento Pleno (C#, Oracle)"
+  },
+  {
+    "motivo": "Tecnologia obrigatória fora do seu currículo",
+    "vaga": "DB1 - Engenheiro de Software/Plataforma Pleno (Java, Kubernetes)"
+  },
+  {
+    "motivo": "Tecnologia obrigatória fora do seu currículo",
+    "vaga": "Contato Seguro - Web Fullstack (PHP, nível júnior)"
+  },
+  {
+    "motivo": "Tecnologia obrigatória fora do seu currículo",
+    "vaga": "Life DH/Mitri Web - Desenvolvedor Python (Electron, Selenium/RPA, MySQL)"
+  },
+  {
+    "motivo": "Tecnologia obrigatória fora do seu currículo",
+    "vaga": "Lelis RH (confidencial) - Arquiteto(a) de Software (Pentaho)"
+  },
+  {
+    "motivo": "Tecnologia obrigatória fora do seu currículo",
+    "vaga": "Stefanini - Analista Desenvolvedor de Sistemas e Cresol 'Desenvolvedor de Sistemas' genéricos (sem stack)"
+  },
+  {
+    "motivo": "Vaga afirmativa para público específico (não elegível)",
+    "vaga": "Grupo OLX - Back-end Sr (mulheres/PcD; Kotlin)"
+  },
+  {
+    "motivo": "Vaga afirmativa para público específico (não elegível)",
+    "vaga": "HMZ - vagas afirmativas"
+  },
+  {
+    "motivo": "Vaga afirmativa para público específico (não elegível)",
+    "vaga": "Zappts - Backend/Frontend/Mobile SR (exclusivas para mulheres)"
+  },
+  {
+    "motivo": "Vaga afirmativa para público específico (não elegível)",
+    "vaga": "Nomad - Banco de Talentos React Native (afirmativa)"
+  },
+  {
+    "motivo": "Vaga afirmativa para público específico (não elegível)",
+    "vaga": "Programmers - ML Engineer (exclusiva PcD)"
+  },
+  {
+    "motivo": "Vaga encerrada, expirada ou removida",
+    "vaga": "iFood - Senior Full Stack e BackEnd Pleno (Greenhouse 404)"
+  },
+  {
+    "motivo": "Vaga encerrada, expirada ou removida",
+    "vaga": "FCamara - FDE AI Sênior (encerrada)"
+  },
+  {
+    "motivo": "Vaga encerrada, expirada ou removida",
+    "vaga": "Inmetrics (congelada)"
+  },
+  {
+    "motivo": "Vaga encerrada, expirada ou removida",
+    "vaga": "Globalweb - FS SR (congelada)"
+  },
+  {
+    "motivo": "Vaga encerrada, expirada ou removida",
+    "vaga": "FCamara - Fullstack Sênior Java/Angular (congelada)"
+  },
+  {
+    "motivo": "Vaga encerrada, expirada ou removida",
+    "vaga": "Zappts - AI Developer (404)"
+  },
+  {
+    "motivo": "Vaga encerrada, expirada ou removida",
+    "vaga": "Insi - Engenheiro IA SR e Full Stack Pleno (Recrut.ai 404)"
+  },
+  {
+    "motivo": "Vaga encerrada, expirada ou removida",
+    "vaga": "Ioasys - Engenheiro de IA (congelada)"
+  },
+  {
+    "motivo": "Vaga encerrada, expirada ou removida",
+    "vaga": "Cyber Tools - Engenheiro de Software Sênior (não aceita mais candidaturas)"
+  },
+  {
+    "motivo": "Vaga encerrada, expirada ou removida",
+    "vaga": "Cruzeiro do Sul - IA (encerrada/híbrida)"
+  },
+  {
+    "motivo": "Vaga encerrada, expirada ou removida",
+    "vaga": "Premiersoft, Supero, Objective, Cargo Sapiens, Mblabs, mazzatech, LWSA Octadesk, MJV GenAI (Inhire 404)"
+  },
+  {
+    "motivo": "Vaga encerrada, expirada ou removida",
+    "vaga": "Vonbz - Product Engineer (não listada)"
+  },
+  {
+    "motivo": "Vaga encerrada, expirada ou removida",
+    "vaga": "TruckPag - React Native Pleno (Coodesh HTTP 410, não confirmada)"
+  },
+  {
+    "motivo": "Vaga encerrada, expirada ou removida",
+    "vaga": "Xtent Group - Frontend Next.js (processo encerrado em 20/02/2026)"
+  },
+  {
+    "motivo": "Vaga encerrada, expirada ou removida",
+    "vaga": "Strada - Pessoa Desenvolvedora Pleno IA e Eduzz - Backend Sênior (página da vaga não abre; não confirmadas)"
+  },
+  {
+    "motivo": "Fora do perfil (júnior ou não é desenvolvimento)",
+    "vaga": "StarShip (júnior)"
+  },
+  {
+    "motivo": "Fora do perfil (júnior ou não é desenvolvimento)",
+    "vaga": "Stormx - IA Creator (trabalho de design)"
+  },
+  {
+    "motivo": "Já entregue antes (dedupe)",
+    "vaga": "Stefanini - Full Stack Node+React Sr (12825537 e 12812280)"
+  },
+  {
+    "motivo": "Já entregue antes (dedupe)",
+    "vaga": "Clash - Fullstack (12896370)"
+  },
+  {
+    "motivo": "Já entregue antes (dedupe)",
+    "vaga": "Henry Schein - Front-End (12795798)"
+  },
+  {
+    "motivo": "Já entregue antes (dedupe)",
+    "vaga": "Gringo & Zapay (12797816)"
+  },
+  {
+    "motivo": "Já entregue antes (dedupe)",
+    "vaga": "Vonbz - Node GenAI"
+  },
+  {
+    "motivo": "Já entregue antes (dedupe)",
+    "vaga": "Lighthouse - Node PL/SR"
+  },
+  {
+    "motivo": "Já entregue antes (dedupe)",
+    "vaga": "Flash - Eng. Sr BU Despesas (descartada em 19/11)"
+  },
+  {
+    "motivo": "Já entregue antes (dedupe)",
+    "vaga": "Paketá - Engenheiro de Software (entregue em 17/11)"
+  },
+  {
+    "motivo": "Já entregue antes (dedupe)",
+    "vaga": "Conta Azul - AI Engineer BizTech"
+  },
+  {
+    "motivo": "Já entregue antes (dedupe)",
+    "vaga": "Deal - Analista Desenvolvedor Frontend Sênior"
+  },
+  {
+    "motivo": "Já entregue antes (dedupe)",
+    "vaga": "DOT Group - Desenvolvedor IA RAGs"
+  },
+  {
+    "motivo": "Já entregue antes (dedupe)",
+    "vaga": "ICON - Software Engineer Sênior"
+  },
+  {
+    "motivo": "Já entregue antes (dedupe)",
+    "vaga": "Lemon Energia - Fullstack Pleno"
+  },
+  {
+    "motivo": "Já entregue antes (dedupe)",
+    "vaga": "Platform Builders - React Especialista"
+  },
+  {
+    "motivo": "Já entregue antes (dedupe)",
+    "vaga": "Programmers - React Native SR"
+  },
+  {
+    "motivo": "Já entregue antes (dedupe)",
+    "vaga": "Seazone - AI Builder"
+  },
+  {
+    "motivo": "Já entregue antes (dedupe)",
+    "vaga": "Sympla - Full Stack Sênior (Gandaya)"
+  },
+  {
+    "motivo": "Já entregue antes (dedupe)",
+    "vaga": "Trampay - Senior Software Engineer"
+  },
+  {
+    "motivo": "Já entregue antes (dedupe)",
+    "vaga": "Winnin - AI Engineering Specialist"
+  }
+]

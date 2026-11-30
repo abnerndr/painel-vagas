@@ -4,38 +4,64 @@ Aplicação web pessoal de **Abner Ananias** para centralizar a configuração d
 
 Stack: Next.js (App Router), TypeScript, Tailwind, shadcn/ui, Drizzle ORM e PostgreSQL (Neon na Vercel).
 
+O histórico de seed (`seed-data/`) já está versionado no repositório.
+
 ## Desenvolvimento local
 
 ```bash
 npm install
 cp .env.example .env
 npm run db:push
+npm run import:seed
 npm run dev -- --port 43123
 ```
 
-Opcional — importar backup do Recruit em `seed-data/`:
+## Deploy na Vercel (com Neon)
+
+1. Importe o repositório na Vercel (conta Abner).
+2. No **Marketplace**, adicione **Neon Postgres** e vincule `DATABASE_URL` ao projeto.
+3. Defina as secrets do painel:
+   - `APP_PASSWORD` — senha do login
+   - `SESSION_SECRET` — ≥ 16 caracteres
+   - `API_TOKEN` — token do assistente Recruit
+4. **Migrations / schema** (com `DATABASE_URL` do Neon, na sua máquina):
 
 ```bash
-mkdir -p seed-data && tar -xzf seed-vagas.tar.gz -C seed-data
+export DATABASE_URL="postgresql://..."   # URL do Neon (Dashboard → Connection string)
+npm run db:push                          # ou: npm run db:migrate
+```
+
+5. **Importar o histórico** — escolha uma opção:
+
+**A) Na sua máquina** (recomendado se você já tem Node):
+
+```bash
+export DATABASE_URL="postgresql://..."   # mesma URL de produção
+export SEED_DIR=./seed-data              # opcional; default é ./seed-data
 npm run import:seed
 ```
 
-## Deploy na Vercel
+**B) Depois do deploy** (sem acesso local ao banco), chame uma vez o endpoint protegido — lê `seed-data/` do deploy:
 
-1. Conecte o repositório.
-2. Adicione Neon Postgres no Marketplace e vincule `DATABASE_URL`.
-3. Configure `APP_PASSWORD`, `SESSION_SECRET` e `API_TOKEN`.
-4. Rode `npm run db:push` contra o banco de produção.
-5. Rode `npm run import:seed` com o backup extraído.
+```bash
+curl -sS -X POST \
+  -H "Authorization: Bearer $API_TOKEN" \
+  https://SEU_DOMINIO.vercel.app/api/admin/import-seed
+```
+
+Resposta: `{ ok, created, updated, skipped, porDia, totalVagas }`. Idempotente: pode repetir.
+
+6. Faça o deploy (`git push` dispara build na Vercel).
 
 ## API (Bearer `API_TOKEN`)
 
 | Método | Rota | Descrição |
 |--------|------|-----------|
 | GET | `/api/config` | Configuração atual |
-| GET | `/api/vagas/keys` | Chaves de dedupe |
-| POST | `/api/vagas` | Upsert de vagas (`vagasPostSchema`) |
+| GET | `/api/vagas/keys` | Chaves de dedupe (entregues + descartes) |
+| POST | `/api/vagas` | Upsert de vagas |
 | POST | `/api/execucoes` | Registro de execução diária |
+| POST | `/api/admin/import-seed` | Importação one-shot do `seed-data/` commitado |
 
 Exemplo:
 
@@ -44,3 +70,12 @@ curl -sS -H "Authorization: Bearer $API_TOKEN" https://SEU_DOMINIO/api/config
 ```
 
 Schemas Zod: `src/lib/validations.ts`.
+
+## Scripts
+
+| Script | Descrição |
+|--------|-----------|
+| `npm run db:push` | Aplica schema no Postgres |
+| `npm run db:migrate` | Migrations Drizzle |
+| `npm run import:seed` | Importa `seed-data/` |
+| `npm run build` | Build de produção |

@@ -1,0 +1,53 @@
+[
+  {
+    "empresa": "Nkan Tech Consultoria",
+    "cargo": "Vaga Desenvolvedor Front-End - Pleno/Sênior",
+    "senioridade": "Pleno/Sênior",
+    "regime": "PJ",
+    "remuneracao": "nao informado",
+    "tecnologias": "HTML, CSS e JavaScript; frameworks front-end (React, Angular, Vue.js ou similares); consumo de APIs REST; Git; design responsivo e acessibilidade (WCAG); performance web e segurança no front-end; Scrum/Kanban; experiência em previdência complementar (requisito de negócio)",
+    "score": 62,
+    "motivo": "Front-end com React aceito (o anúncio pede 'React, Angular, Vue.js ou similares', então React basta), HTML/CSS/JS, APIs REST e Git, tudo do seu currículo. PJ e 100% remoto pela Sólides. Pontos de atenção: exige experiência em previdência complementar (requisito de negócio, não de tecnologia) e o anúncio é antigo: publicado em 21/01/2026, mas segue com status 'em andamento' na Sólides em 29/11. Salário não divulgado.",
+    "link": "https://nkan.vagas.solides.com.br/vaga/776540",
+    "data_publicacao": "2026-01-21",
+    "fonte": "Sólides",
+    "top5": true,
+    "entregue_em": "2026-11-29",
+    "chave": "nkan-tech-consultoria|vaga-desenvolvedor-front-end-pleno-senior|https://nkan.vagas.solides.com.br/vaga/776540",
+    "remoto": "100% remoto (Sólides)"
+  },
+  {
+    "empresa": "Nkan Tech Consultoria",
+    "cargo": "Vaga Desenvolvedor Back-End - Pleno/Sênior",
+    "senioridade": "Pleno/Sênior",
+    "regime": "PJ",
+    "remuneracao": "nao informado",
+    "tecnologias": "Linguagem back-end (ex.: Java, C#, Python, Node.js ou similares); desenvolvimento e consumo de APIs REST; integração entre sistemas; bancos relacionais e/ou não relacionais; Git; noções de arquitetura e segurança; Scrum/Kanban; experiência em previdência complementar (requisito de negócio)",
+    "score": 60,
+    "motivo": "Back-end genérico em que Node.js ou Python atendem ('Java, C#, Python, Node.js ou similares'), com APIs REST, integrações, SQL/NoSQL e Git, tudo no seu currículo. PJ e 100% remoto pela Sólides. Pontos de atenção: exige experiência em previdência complementar e o anúncio é antigo: publicado em 21/01/2026, mas segue 'em andamento' na Sólides em 29/11. A linguagem do projeto não é definida. Salário não divulgado.",
+    "link": "https://nkan.vagas.solides.com.br/vaga/776533",
+    "data_publicacao": "2026-01-21",
+    "fonte": "Sólides",
+    "top5": true,
+    "entregue_em": "2026-11-29",
+    "chave": "nkan-tech-consultoria|vaga-desenvolvedor-back-end-pleno-senior|https://nkan.vagas.solides.com.br/vaga/776533",
+    "remoto": "100% remoto (Sólides)"
+  },
+  {
+    "empresa": "Contabilizei",
+    "cargo": "[Tecnologia] Especialista de Tecnologia (Full Stack - Billing)",
+    "senioridade": "Sênior (Especialista)",
+    "regime": "CLT",
+    "remuneracao": "nao informado",
+    "tecnologias": "Desenvolvimento Full Stack sólido, arquitetura de software, infraestrutura cloud (não especifica provedor nem linguagem), uso diário de agentes de IA no desenvolvimento; diferenciais: experiência com Billing e desenvolvimento voltado a IA",
+    "score": 56,
+    "motivo": "Full stack hands-on, 100% remoto, sem tecnologia obrigatória fora do seu currículo (o anúncio não fixa linguagem nem cloud) e com uso diário de IA/agentes no desenvolvimento, que combina com seu perfil. Pontos de atenção: CLT (sua última opção), nível Especialista com forte peso em arquitetura ('estruturar arquiteturas escaláveis'), sem liderança de pessoas. Em outras vagas a Contabilizei usa Java/Kotlin e GCP, então vale confirmar a stack do time de Billing. Salário não divulgado. Publicada em 25/11.",
+    "link": "https://contabilizei.inhire.app/vagas/2346c40d-d4a6-4d62-af26-0e66311ba31e",
+    "data_publicacao": "2026-11-25",
+    "fonte": "Inhire",
+    "top5": true,
+    "entregue_em": "2026-11-29",
+    "chave": "contabilizei|tecnologia-especialista-de-tecnologia-full-stack-billing|https://contabilizei.inhire.app/vagas/2346c40d-d4a6-4d62-af26-0e66311ba31e",
+    "remoto": "100% remoto (Inhire: Remote)"
+  }
+]

@@ -6,6 +6,7 @@ const MACHINE_API = new Set([
   "/api/vagas",
   "/api/vagas/keys",
   "/api/execucoes",
+  "/api/admin/import-seed",
 ]);
 
 const PUBLIC = new Set([

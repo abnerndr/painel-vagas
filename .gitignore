@@ -34,8 +34,7 @@ yarn-error.log*
 .env*
 !.env.example
 
-# seed dumps (não commitar backups)
-/seed-data/
+# backups do assistente (não commitar)
 entregues_backup_*
 
 # vercel

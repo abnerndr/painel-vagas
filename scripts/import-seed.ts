@@ -1,18 +1,14 @@
-import path from "node:path";
 import "dotenv/config";
-import { importJobs } from "../src/lib/import/upsert";
-import { loadJobsFromSeedDir } from "./load-seed-dir";
+import { runSeedImport, defaultSeedDir } from "../src/lib/import/run-seed";
 
 async function main() {
-  const seedDir =
-    process.env.SEED_DIR ?? path.join(process.cwd(), "seed-data");
-
-  const jobs = await loadJobsFromSeedDir(seedDir);
-  const result = await importJobs(jobs);
+  const seedDir = process.env.SEED_DIR ?? defaultSeedDir();
+  const result = await runSeedImport(seedDir);
   console.log(
     JSON.stringify(
       {
         ok: true,
+        seedDir,
         ...result,
       },
       null,
