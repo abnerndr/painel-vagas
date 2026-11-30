@@ -30,12 +30,7 @@ npm run dev -- --port 43123
    - `APP_PASSWORD` — senha do login
    - `SESSION_SECRET` — ≥ 16 caracteres
    - `API_TOKEN` — token do assistente Recruit
-4. **Migrations / schema** (com `DATABASE_URL` do Neon, na sua máquina):
-
-```bash
-export DATABASE_URL="postgresql://..."   # URL do Neon (Dashboard → Connection string)
-npm run db:push                          # ou: npm run db:migrate
-```
+4. **Schema:** na Vercel, o `npm run build` aplica automaticamente as migrations em `migrations/` quando `DATABASE_URL` está definida. Localmente ou fora da Vercel: `npm run db:push` ou `npm run db:migrate` (com `DATABASE_URL` exportada).
 
 5. **Importar o histórico** — escolha uma opção:
 

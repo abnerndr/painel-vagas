@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796058513372,
+      "tag": "0000_modern_oracle",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796060165387,
+      "tag": "0001_smart_felicia_hardy",
+      "breakpoints": true
+    }
+  ]
+}
