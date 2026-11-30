@@ -16,9 +16,13 @@ npm run import:seed
 npm run dev -- --port 43123
 ```
 
+## Repositório
+
+**GitHub:** https://github.com/abnerndr/painel-vagas
+
 ## Deploy na Vercel (com Neon)
 
-1. Importe o repositório na Vercel (conta Abner).
+1. Importe o repositório na Vercel ([importar `abnerndr/painel-vagas`](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fabnerndr%2Fpainel-vagas) — faça login na Vercel antes).
 2. No **Marketplace**, adicione **Neon Postgres** e vincule `DATABASE_URL` ao projeto.
 3. Defina as secrets do painel:
    - `APP_PASSWORD` — senha do login
