@@ -15,8 +15,20 @@ const PUBLIC = new Set([
   "/api/auth/logout",
 ]);
 
+const BLOCKED_PREFIXES = [
+  "/seed-data",
+  "/private",
+  "/migrations",
+  "/drizzle",
+  "/.env",
+];
+
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
+
+  if (BLOCKED_PREFIXES.some((p) => pathname === p || pathname.startsWith(`${p}/`))) {
+    return new NextResponse(null, { status: 404 });
+  }
 
   if (MACHINE_API.has(pathname) || PUBLIC.has(pathname)) {
     return NextResponse.next();

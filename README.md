@@ -4,7 +4,7 @@ Aplicação web pessoal de **Abner Ananias** para centralizar a configuração d
 
 Stack: Next.js (App Router), TypeScript, Tailwind, shadcn/ui, Drizzle ORM e PostgreSQL (Neon na Vercel).
 
-O histórico de seed (`seed-data/`) já está versionado no repositório.
+O histórico de seed (`private/seed-data/`) já está versionado no repositório (não é servido por HTTP).
 
 ## Desenvolvimento local
 
@@ -37,11 +37,11 @@ npm run db:push                          # ou: npm run db:migrate
 
 ```bash
 export DATABASE_URL="postgresql://..."   # mesma URL de produção
-export SEED_DIR=./seed-data              # opcional; default é ./seed-data
+export SEED_DIR=./private/seed-data      # opcional; default é ./private/seed-data
 npm run import:seed
 ```
 
-**B) Depois do deploy** (sem acesso local ao banco), chame uma vez o endpoint protegido — lê `seed-data/` do deploy:
+**B) Depois do deploy** (sem acesso local ao banco), chame uma vez o endpoint protegido — lê `private/seed-data/` do deploy:
 
 ```bash
 curl -sS -X POST \
@@ -61,7 +61,7 @@ Resposta: `{ ok, created, updated, skipped, porDia, totalVagas }`. Idempotente: 
 | GET | `/api/vagas/keys` | Chaves de dedupe (entregues + descartes) |
 | POST | `/api/vagas` | Upsert de vagas |
 | POST | `/api/execucoes` | Registro de execução diária |
-| POST | `/api/admin/import-seed` | Importação one-shot do `seed-data/` commitado |
+| POST | `/api/admin/import-seed` | Importação one-shot do `private/seed-data/` commitado |
 
 Exemplo:
 
@@ -77,5 +77,5 @@ Schemas Zod: `src/lib/validations.ts`.
 |--------|-----------|
 | `npm run db:push` | Aplica schema no Postgres |
 | `npm run db:migrate` | Migrations Drizzle |
-| `npm run import:seed` | Importa `seed-data/` |
+| `npm run import:seed` | Importa `private/seed-data/` |
 | `npm run build` | Build de produção |

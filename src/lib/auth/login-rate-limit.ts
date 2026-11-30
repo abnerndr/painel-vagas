@@ -23,9 +23,14 @@ export function getClientIp(headers: Headers): string {
 export async function checkLoginRateLimit(
   ip: string,
 ): Promise<LoginRateLimitState> {
-  const row = await db.query.loginAttempts.findFirst({
-    where: eq(loginAttempts.ip, ip),
-  });
+  let row;
+  try {
+    row = await db.query.loginAttempts.findFirst({
+      where: eq(loginAttempts.ip, ip),
+    });
+  } catch {
+    return { allowed: false, retryAfterSeconds: 60 };
+  }
 
   if (!row?.lockedUntil) {
     return { allowed: true };

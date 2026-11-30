@@ -12,7 +12,7 @@ export type SeedImportReport = ImportResult & {
 };
 
 export function defaultSeedDir() {
-  return process.env.SEED_DIR ?? path.join(process.cwd(), "seed-data");
+  return process.env.SEED_DIR ?? path.join(process.cwd(), "private", "seed-data");
 }
 
 export async function loadJobsFromSeedDir(seedDir: string): Promise<MappedJob[]> {

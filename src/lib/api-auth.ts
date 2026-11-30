@@ -1,4 +1,5 @@
 import { NextRequest } from "next/server";
+import { timingSafeEqualString } from "@/lib/secure-compare";
 
 export function assertApiToken(request: NextRequest): Response | null {
   const token = process.env.API_TOKEN;
@@ -13,12 +14,12 @@ export function assertApiToken(request: NextRequest): Response | null {
   if (!auth?.startsWith("Bearer ")) {
     return new Response(JSON.stringify({ error: "Não autorizado" }), {
       status: 401,
-      headers: { "Content-Type": "application/json" },
-    });
+      headers: { "Content-Type": "application/json" } },
+    );
   }
 
   const provided = auth.slice("Bearer ".length).trim();
-  if (provided !== token) {
+  if (!timingSafeEqualString(provided, token)) {
     return new Response(JSON.stringify({ error: "Token inválido" }), {
       status: 401,
       headers: { "Content-Type": "application/json" },

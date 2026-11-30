@@ -67,8 +67,8 @@ export const execucaoPostSchema = z.object({
   encontradas: z.number().int().nonnegative(),
   descartadas: z.number().int().nonnegative(),
   motivosDescarte: z.record(z.string(), z.number()).default({}),
-  resumo: z.string().default(""),
-  fontesFalharam: z.array(z.string()).default([]),
+  resumo: z.string().max(50_000).default(""),
+  fontesFalharam: z.array(z.string().max(200)).max(100).default([]),
 });
 
 export const vagaStatusSchema = z.object({

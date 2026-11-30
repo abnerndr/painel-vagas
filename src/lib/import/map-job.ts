@@ -1,5 +1,8 @@
 import type { Regime, Senioridade } from "@/db/schema";
 import { normalizePart, makeDedupeKey } from "@/lib/dedupe";
+import { isSafeHttpUrl } from "@/lib/safe-url";
+
+const ALLOWED_LINK_PREFIX = "seed://descartada/";
 
 export type RawJob = Record<string, unknown>;
 
@@ -139,6 +142,10 @@ export function mapRawJob(raw: RawJob, loteData?: string | null): MappedJob | nu
   const cargo = pickString(raw, ["cargo", "title", "titulo"]) || vagaOnly;
 
   if (!empresa || !cargo || !link) {
+    return null;
+  }
+
+  if (!isSafeHttpUrl(link) && !link.startsWith(ALLOWED_LINK_PREFIX)) {
     return null;
   }
 
